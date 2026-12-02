@@ -1,0 +1,8 @@
+libslvshc provides pkg-config module slvshc (header slvshc/slvs.h; include it
+as <slvs.h> with the module's include path):
+
+  find_package(PkgConfig REQUIRED)
+  pkg_check_modules(SLVSHC REQUIRED IMPORTED_TARGET slvshc)
+  target_link_libraries(main PRIVATE PkgConfig::SLVSHC)
+
+Call SLVS_CHECK_ABI() once at startup to confirm the library matches the header.

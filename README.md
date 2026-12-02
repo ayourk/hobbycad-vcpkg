@@ -8,7 +8,8 @@ Custom vcpkg registry for [HobbyCAD](https://github.com/ayourk/hobbycad) depende
 
 | Port | Version | License | Description |
 |---|---|---|---|
-| `libslvs` | 3.2p1 | GPL 3.0 | SolveSpace constraint solver library with HobbyCAD patches |
+| `libslvshc` | 3.3hc.2026.12.01 | GPL 3.0+ | SolveSpace constraint solver library, HobbyCAD fork (what HobbyCAD uses from 3.3hc on) |
+| `libslvs` | 3.2p1 | GPL 3.0 | SolveSpace constraint solver library with HobbyCAD patches, superseded by `libslvshc` |
 | `opencascade` | 8.0.1 (+p1) | LGPL 2.1 | Open CASCADE Technology with HobbyCAD BSD portability patches |
 | `openmesh` | 11.0.0 | BSD 3-Clause | OpenMesh polygon mesh data structure |
 | `lib3mf` | 2.5.0 (+p1) | BSD 2-Clause | 3MF file format reading/writing library with HobbyCAD build-system patches |
@@ -33,7 +34,7 @@ For other projects, add this registry to your `vcpkg-configuration.json`:
       "kind": "git",
       "repository": "https://github.com/ayourk/hobbycad-vcpkg",
       "baseline": "REPLACE_WITH_LATEST_COMMIT_HASH",
-      "packages": ["freetype", "lib3mf", "libgit2", "libslvs", "meshfix", "opencascade", "openmesh", "qtbase", "qtsvg", "qttools"]
+      "packages": ["freetype", "lib3mf", "libgit2", "libslvshc", "meshfix", "opencascade", "openmesh", "qtbase", "qtsvg", "qttools"]
     }
   ]
 }
@@ -53,7 +54,7 @@ Then reference the ports in your `vcpkg.json`:
 ```json
 {
   "dependencies": [
-    "libslvs",
+    "libslvshc",
     "openmesh",
     "lib3mf",
     "meshfix"
@@ -64,11 +65,13 @@ Then reference the ports in your `vcpkg.json`:
 ## Source Archives
 
 Each port downloads source tarballs hosted as release assets on this repo
-(tag: `sources`). These are the same sources used in the
+(tag: `sources`), except `libslvshc`, which downloads the release tarball of the HobbyCAD
+fork of SolveSpace ([ayourk/solvespace](https://github.com/ayourk/solvespace)). These are the same sources used in the
 [Launchpad PPA](https://launchpad.net/~ayourk/+archive/ubuntu/hobbycad) builds.
 
 | Port | Upstream | Source Archive |
 |---|---|---|
+| `libslvshc` | [ayourk/solvespace](https://github.com/ayourk/solvespace) @ `v3.3hc.2026.12.01` (upstream SolveSpace 3.3 plus the HobbyCAD changes) | `solvespace-3.3hc.2026.12.01.tar.xz` (the fork's release asset) |
 | `libslvs` | [solvespace/solvespace](https://github.com/solvespace/solvespace) master `952c11c0`, HobbyCAD patches cut 2026-09-14 | `libslvs_3.2.git.20260914+p1.orig.tar.gz` |
 | `opencascade` | [Open-Cascade-SAS/OCCT](https://github.com/Open-Cascade-SAS/OCCT) @ `V8_0_1` + HobbyCAD BSD patches | `opencascade_8.0.1+p1.orig.tar.xz` |
 | `openmesh` | [OpenMesh/OpenMesh](https://gitlab.vci.rwth-aachen.de:9000/OpenMesh/OpenMesh) @ `OpenMesh-11.0.0` | `libopenmesh_11.0.0.git.20260208.orig.tar.gz` |

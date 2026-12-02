@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        port: [libslvs, openmesh, lib3mf, meshfix]
+        port: [libslvshc, openmesh, lib3mf, meshfix]
         triplet: [x64-windows]
 
     env:

@@ -1,0 +1,15 @@
+{
+  "name": "libslvshc",
+  "version-string": "3.3hc.2026.12.01",
+  "description": "SolveSpace geometric constraint solver library, HobbyCAD fork (libslvshc): free-parameter reporting, drag weights, ellipses, rational cubics, curvature and tangent-angle constraints, inequality and circle-line tangent constraints, a fault handoff instead of abort(), and a run-time version and ABI check",
+  "homepage": "https://github.com/ayourk/solvespace",
+  "license": "GPL-3.0-or-later",
+  "supports": "!uwp",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    "eigen3"
+  ]
+}
